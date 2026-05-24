@@ -27,7 +27,7 @@ public class EventDispatcherDemo {
         System.out.println("\n=== " + name + " ===");
         TestEvent event = new TestEvent("Hello World");
 
-        // Registration Phase
+        // registration
         long startRegistrationTime = System.nanoTime();
         for (int i = 0; i < listenerCount; i++) {
             dispatcher.registerObject(new TestListener());
@@ -39,7 +39,7 @@ public class EventDispatcherDemo {
         System.out.printf("\tTime: %,d ns%n", registrationDuration);
         System.out.printf("\tRate: %,.2f ops/sec%n%n", registrationRate);
 
-        // Invocation Phase
+        // invocation
         System.out.printf("Invocation (%,d iterations of %,d events):%n", invocationIterations, invocationCount);
         List<Double> rates = new ArrayList<>();
 
